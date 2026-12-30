@@ -13,6 +13,16 @@ A colourful 3D F1 racing game starring the #27 Crimson Apex car against 7 AI riv
 
 Open `index.html` in a browser, or deploy this repo to Vercel — it is a static site, no build step needed.
 
+## Install as an app (PWA)
+
+This is an installable web app — no App Store needed:
+
+- **iPhone / iPad (Safari):** open the live site, tap Share, then **Add to Home Screen**. It opens fullscreen like an app, with its own icon, and works offline after the first visit.
+- **Android (Chrome):** open the live site, tap the menu, then **Install app** / **Add to Home screen**.
+- **Desktop (Chrome / Edge):** click the install icon in the address bar.
+
+It uses `manifest.webmanifest` and `sw.js` (service worker) to install and cache the game for offline play. Touch controls (GAS / BRAKE / steering / DRS) appear automatically on phones.
+
 ## The car
 
 Built live in Blender 5.3 as `f1_car_live.blend` — 5.45 m long, 1.90 m wide, 3.40 m wheelbase, Crimson Apex livery, number 27.
