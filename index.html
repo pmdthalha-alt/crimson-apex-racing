@@ -69,15 +69,15 @@ button{touch-action:none}
 /* touch controls */
 #touchUI{display:none}
 body.touch #touchUI{display:block}
-.touchCluster{position:fixed;z-index:11;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:12px;align-items:flex-end}
+.touchCluster{position:fixed;z-index:11;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:14px;align-items:flex-end}
 #steerCluster{left:calc(14px + env(safe-area-inset-left,0px))}
 #pedalCluster{right:calc(14px + env(safe-area-inset-right,0px))}
 body.touch #speedBox{right:50%;transform:translateX(50%);text-align:center}
-.touchBtn{width:74px;height:74px;font-size:32px;border-radius:50%;touch-action:none}
-.touchBtn.pedal{width:82px;height:104px;border-radius:18px;font-size:17px;letter-spacing:.04em;white-space:nowrap}
-#btnGas{background:linear-gradient(180deg,rgba(20,160,60,.85),rgba(8,90,35,.85))}
-#btnBrake{background:linear-gradient(180deg,rgba(220,30,30,.85),rgba(120,8,8,.85))}
-#btnBoost{width:64px;height:64px;font-size:14px;background:linear-gradient(180deg,rgba(0,150,255,.85),rgba(90,40,220,.85))}
+.touchBtn{width:96px;height:96px;font-size:44px;border-radius:50%;border-width:2px;box-shadow:0 10px 28px rgba(0,0,0,.45);touch-action:none}
+.touchBtn.pedal{width:96px;height:128px;border-radius:20px;font-size:19px;letter-spacing:.04em;white-space:nowrap}
+#btnGas{background:linear-gradient(180deg,rgba(20,160,60,.88),rgba(8,90,35,.88))}
+#btnBrake{background:linear-gradient(180deg,rgba(220,30,30,.88),rgba(120,8,8,.88))}
+#btnBoost{width:80px;height:80px;font-size:17px;background:linear-gradient(180deg,rgba(0,150,255,.88),rgba(90,40,220,.88))}
 /* ---------- Menu / panels ---------- */
 .overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center}
 #menu{background:linear-gradient(90deg,rgba(6,4,28,.88) 0%,rgba(6,4,28,.62) 46%,rgba(6,4,28,0) 78%);padding:calc(20px + env(safe-area-inset-top,0px)) calc(20px + env(safe-area-inset-right,0px)) calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) calc(20px + env(safe-area-inset-left,0px))}
@@ -116,7 +116,7 @@ body.inMenu .hud,body.inMenu .iconBtns,body.inMenu #touchUI{display:none!importa
 /* ---- Phones, portrait: every control gets its own fixed zone ----
    Top row: position/lap (left) + race time (right).
    Second row: minimap (left) + pause/camera/sound (right), start lights centred below them.
-   Bottom: steering (left), DRS/brake/gas (right), compact speed strip centred above the pedals. */
+   Bottom: big steering keys (left) with the speed strip above them, DRS bar over brake/gas (right). */
 @media (max-width:760px){
   #standings{display:none}
   .plate{padding:6px 10px;border-radius:9px}
@@ -135,14 +135,17 @@ body.inMenu .hud,body.inMenu .iconBtns,body.inMenu #touchUI{display:none!importa
   #centerMsg{top:27%;font-size:clamp(40px,12vw,72px)}
   #subMsg{top:calc(27% + clamp(50px,14vw,86px));font-size:16px}
   #wrongWay{top:23.5%;font-size:24px}
-  .touchCluster{bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:8px}
+  .touchCluster{bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:10px}
   #steerCluster{left:calc(10px + env(safe-area-inset-left,0px))}
-  #pedalCluster{right:calc(10px + env(safe-area-inset-right,0px))}
-  .touchBtn{width:min(62px,15.5vw);height:min(62px,15.5vw);font-size:24px}
-  .touchBtn.pedal{width:min(68px,16.5vw);height:92px;font-size:14px;border-radius:16px}
-  #btnBoost{width:min(54px,13.5vw);height:min(54px,13.5vw);font-size:12px}
-  #speedBox{width:min(212px,57vw);min-width:0;padding:7px 12px;text-align:center}
-  body.touch #speedBox{bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* DRS becomes a wide bar over BRAKE/GAS, freeing width for much bigger steering keys */
+  #pedalCluster{right:calc(10px + env(safe-area-inset-right,0px));display:grid;grid-template-columns:auto auto;gap:10px;align-items:stretch}
+  .touchBtn{width:min(96px,24vw);height:min(96px,24vw);font-size:42px}
+  .touchBtn.pedal{width:min(76px,19vw);height:118px;font-size:16px;border-radius:18px}
+  #btnBoost{grid-column:1/-1;width:auto;height:58px;font-size:17px;letter-spacing:.14em;border-radius:18px}
+  #speedBox{width:min(202px,52vw);min-width:0;padding:7px 12px;text-align:center}
+  /* speed strip sits over the steering keys so the centre of the track stays clear */
+  body.touch #speedBox{left:calc(10px + env(safe-area-inset-left,0px));right:auto;transform:none;
+    bottom:calc(22px + min(96px,24vw) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #speedNum{display:inline-block;font-size:36px}
   #speedNum small{font-size:13px}
   #gearLine{display:inline-block;margin-left:10px;font-size:14px;vertical-align:6px}
@@ -183,14 +186,14 @@ body.inMenu .hud,body.inMenu .iconBtns,body.inMenu #touchUI{display:none!importa
   #centerMsg{top:25%;font-size:min(64px,15vh)}
   #subMsg{top:calc(25% + min(76px,17vh));font-size:15px}
   #wrongWay{top:20%;font-size:22px}
-  .touchCluster{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:8px}
-  #steerCluster{left:calc(10px + env(safe-area-inset-left,0px))}
-  #pedalCluster{right:calc(10px + env(safe-area-inset-right,0px))}
-  .touchBtn{width:min(56px,10vw);height:min(56px,10vw);font-size:22px}
-  .touchBtn.pedal{width:min(62px,11vw);height:78px;font-size:13px;border-radius:15px}
-  #btnBoost{width:min(50px,9vw);height:min(50px,9vw);font-size:11px}
-  #speedBox{width:min(176px,29vw);min-width:0;padding:6px 12px;text-align:center}
-  body.touch #speedBox{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .touchCluster{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:12px}
+  #steerCluster{left:calc(12px + env(safe-area-inset-left,0px))}
+  #pedalCluster{right:calc(12px + env(safe-area-inset-right,0px));display:flex;gap:12px;align-items:flex-end}
+  .touchBtn{width:min(92px,13.5vw);height:min(92px,13.5vw);font-size:40px}
+  .touchBtn.pedal{width:min(86px,12.5vw);height:112px;font-size:16px;border-radius:18px}
+  #btnBoost{width:min(74px,11vw);height:min(74px,11vw);font-size:15px;letter-spacing:.04em;border-radius:50%}
+  #speedBox{width:min(180px,27vw);min-width:0;padding:6px 12px;text-align:center}
+  body.touch #speedBox{left:auto;right:50%;transform:translateX(50%);bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #speedNum{display:inline-block;font-size:34px}
   #speedNum small{font-size:12px}
   #gearLine{display:inline-block;margin-left:9px;font-size:13px;vertical-align:6px}
